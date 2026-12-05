@@ -33,7 +33,7 @@ jobs:
           const sw = fs.readFileSync('sw.js', 'utf8');
           const api = fs.readFileSync('api/quran.js', 'utf8');
           new Function('module', 'process', 'Buffer', 'fetch', api);
-          if (!sw.includes('morafiq-v8-cache')) throw new Error('Service worker cache was not bumped to V8');
+          if (!sw.includes('morafiq-v9-cache')) throw new Error('Service worker cache was not bumped to V9');
           if (!html.includes('id="backupImportFile"') || !html.includes('async function importData(file)')) throw new Error('Backup restore UI or handler is missing');
           if (!html.includes('version:4') || !html.includes('[3,4].includes(Number(backup.version))')) throw new Error('Backup export/import versions are inconsistent');
           if (!api.includes('if (!allowOrigin(req, res))')) throw new Error('Quran API origin guard is missing');
@@ -42,7 +42,10 @@ jobs:
           if (!html.includes("/edition/format/audio?language=ar")) throw new Error('Arabic audio edition discovery is missing');
           if (!html.includes('function playAudioAyah(index)') || !html.includes('function skipAudioAyah(delta)')) throw new Error('Ayah-by-ayah audio controls are missing');
           if (!html.includes('id="audioQueuePosition"')) throw new Error('Audio queue status is missing');
-          if (!html.includes('function saveQuranPosition()') || !html.includes('function resumeQuranPosition()')) throw new Error('Quran reading bookmark functions are missing');
+          if (!html.includes('function saveQuranPosition(') || !html.includes('function resumeQuranPosition()')) throw new Error('Quran reading bookmark functions are missing');
+          if (!html.includes('function selectReaderAyah(number,row)')) throw new Error('Selecting and saving an ayah from the reader is missing');
+          if (!html.includes('const page=Math.ceil(Math.max(1,Number(saved.ayah)||1)/50)')) throw new Error('Restoring a saved ayah on its correct page is missing');
+          if (!html.includes("lam:[\\n   ['متى تفخم لام لفظ الجلالة؟'")) throw new Error('Lam and ra quiz questions are missing');
           if (!html.includes('morafiq_last_quran_position')) throw new Error('Quran reading bookmark storage key is missing');
           if (!html.includes('https://alquran.cloud/api')) throw new Error('Visible Quran source attribution is missing');
           console.log('Internal Quran text and audio integration checks OK');
