@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="مو رفيق — رفيق رحلتك مع القرآن الكريم: تعلّم، تلاوة، حفظ، ومتابعة.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>مو رفيق | رفيق رحلتك مع القرآن</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+    :root{--green:#173f35;--green2:#245b4c;--mint:#dcebe3;--cream:#f7f5ee;--paper:#fffefa;--gold:#c49a54;--ink:#20342e;--muted:#718078;--line:#e8e9e1;--shadow:0 14px 40px #173f3510}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Alexandria,system-ui,sans-serif}
+    button{font:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 22px}
+    header{background:var(--green);color:#fff;padding:15px 0;position:sticky;top:0;z-index:10;box-shadow:0 4px 20px #0001}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}.brandmark{width:42px;height:42px;border:1px solid #ffffff55;border-radius:14px;display:grid;place-items:center;background:#ffffff12;color:#e6d1a6;font-family:Amiri;font-size:27px}
+    .top-actions{display:flex;gap:9px;align-items:center}.ghost,.solid{border-radius:12px;padding:10px 14px;border:1px solid #ffffff55;color:#fff;background:transparent}.solid{background:#e7d4ad;color:#263d33;border:0;font-weight:700}
+    .hero{padding:42px 0 28px;background:radial-gradient(circle at 12% 20%,#d9e9dd 0,transparent 28%),linear-gradient(135deg,#f7f5ee,#edf3eb)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}.eyebrow{color:var(--green2);font-weight:700;font-size:13px;letter-spacing:.2px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:12px 0;color:var(--green);font-weight:800}.hero p{color:#62736a;line-height:2;max-width:650px;margin:0 0 22px}.hero-cta{display:flex;gap:10px;flex-wrap:wrap}.primary{background:var(--green);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:700}.secondary{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:14px;padding:13px 20px;font-weight:700}
+    .verse-card{background:var(--green);border-radius:24px;padding:28px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}.verse-card:after{content:"۞";position:absolute;left:12px;bottom:-42px;font:150px Amiri;color:#ffffff0c}.verse-card small{color:#d8c59e}.verse-card .arabic{font:28px/2 Amiri;text-align:center;margin:20px 0}.verse-card p{color:#d8e5dc;text-align:center;font-size:12px;margin:0}
+    .section{padding:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px;gap:12px}.section h2{margin:0;color:var(--green);font-size:22px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 6px 20px #173f3507;transition:.2s;cursor:pointer;text-align:right}.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.tile .ico{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:14px}.tile h3{margin:0 0 7px;color:var(--green);font-size:16px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+    .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}.panel h3{margin:0 0 8px;color:var(--green)}.panel p{color:var(--muted);font-size:13px;line-height:1.9}.progress{height:9px;background:#e8eee8;border-radius:20px;overflow:hidden;margin:14px 0 8px}.progress span{display:block;width:36%;height:100%;background:var(--gold);border-radius:20px}.pill{display:inline-flex;padding:6px 10px;border-radius:30px;background:#f4eddf;color:#86652d;font-size:11px;font-weight:700}
+    .page{display:none;padding:30px 0 60px;min-height:60vh}.page.active{display:block}.back{border:0;background:none;color:var(--green2);font-weight:700;padding:0;margin-bottom:20px}.page h1{color:var(--green);font-size:30px}.muted{color:var(--muted);line-height:1.9}.lesson{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.lesson b{color:var(--green)}.lesson small{display:block;color:var(--muted);margin-top:5px}.tag{background:var(--mint);color:var(--green2);border-radius:30px;padding:7px 11px;font-size:11px;white-space:nowrap}
+    .tracker{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.counter{background:#f1f5ef;border-radius:14px;padding:13px 18px;min-width:100px}.counter strong{display:block;color:var(--green);font-size:22px}.counter small{color:var(--muted)}.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin:8px 0}.notice{background:#fff8e9;border:1px solid #f0dfbd;color:#765d2d;border-radius:14px;padding:13px;font-size:12px;line-height:1.8;margin-top:14px}
+    footer{background:#12352d;color:#d7e4dc;padding:28px 0;text-align:center;font-size:12px;line-height:2}footer b{color:#e7d4ad}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173f35;color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:30;box-shadow:var(--shadow);font-size:13px}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr}.hero{padding-top:30px}.verse-card{padding:20px}.top-actions .ghost{display:none}}
+    @media(max-width:430px){.shell{padding:0 15px}.grid{gap:10px}.tile{padding:14px}.tile h3{font-size:14px}.brand{font-size:18px}.top-actions .solid{padding:9px 10px;font-size:11px}}
+  </style>
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand"><div class="brandmark">م</div><span>مو رفيق</span></div>
+  <div class="top-actions"><button class="ghost" onclick="showPage('about')">عن المنصة</button><button class="solid" id="installBtn" onclick="installApp()">إضافة للشاشة الرئيسية</button></div>
+</div></header>
+<main id="home">
+  <section class="hero"><div class="shell hero-grid">
+    <div><div class="eyebrow">رفيق رحلتك مع القرآن الكريم</div><h1>خطوة أقرب إلى<br>كتاب الله، كل يوم.</h1>
+      <p>مساحة تجمع التعلّم والتلاوة والحفظ والمراجعة، وتصل المتعلم بمعلمه وأسرته في رحلة قرآنية واحدة.</p>
+      <div class="hero-cta"><button class="primary" onclick="showPage('tajweed')">ابدأ رحلة التعلّم</button><button class="secondary" onclick="showPage('quran')">استكشف المصحف</button></div>
+    </div>
+    <div class="verse-card"><small>مساحة للتأمل</small><div class="arabic">وَقُل رَّبِّ زِدْنِي عِلْمًا</div><p>طه · ١١٤</p></div>
+  </div></section>
+  <section class="section shell"><div class="section-head"><div><h2>مساحتك القرآنية</h2><p>اختر ما تحتاج إليه اليوم</p></div></div>
+    <div class="grid">
+      <button class="tile" onclick="showPage('quran')"><div class="ico">📖</div><h3>المصحف</h3><p>قراءة واستماع وتدبر وبحث.</p></button>
+      <button class="tile" onclick="showPage('tajweed')"><div class="ico">🎙️</div><h3>أكاديمية التجويد</h3><p>تعلم الأحكام بالتدرج والتطبيق.</p></button>
+      <button class="tile" onclick="showPage('memorize')"><div class="ico">🌱</div><h3>الحفظ والمراجعة</h3><p>خطتك ومحفوظك ومراجعتك.</p></button>
+      <button class="tile" onclick="showPage('teacher')"><div class="ico">🧑‍🏫</div><h3>مساحة المعلم</h3><p>الحلقات والطلاب والتقييم.</p></button>
+      <button class="tile" onclick="showPage('kids')"><div class="ico">🧩</div><h3>عالم الأطفال</h3><p>تعلم آمن وممتع للصغار.</p></button>
+      <button class="tile" onclick="showPage('parent')"><div class="ico">👨‍👩‍👧</div><h3>ولي الأمر</h3><p>متابعة رحلة الأبناء.</p></button>
+      <button class="tile" onclick="showPage('makharij')"><div class="ico">👄</div><h3>مخارج الحروف</h3><p>اكتشف المخارج وتدرّب عليها.</p></button>
+      <button class="tile" onclick="showPage('community')"><div class="ico">🤍</div><h3>المجتمع القرآني</h3><p>ختمات وأهداف ومبادرات.</p></button>
+    </div>
+  </section>
+  <section class="section shell"><div class="feature-row">
+    <div class="panel"><span class="pill">مساحة تجريبية</span><h3 style="margin-top:12px">رحلتك هذا الأسبوع</h3><p>ابدأ بتحديد هدف بسيط، واجعل الاستمرار عادة لطيفة.</p><div class="progress"><span id="weekProgress"></span></div><small class="muted" id="progressLabel">0 من 7 أيام مكتملة</small><div style="margin-top:14px"><button class="primary" onclick="completeDay()">سجّل إنجاز اليوم</button></div></div>
+    <div class="panel"><h3>منهجية مو رفيق</h3><p>نتعلم بالتدرج، ونتلقى القرآن على أيدي أهل الاختصاص. الأدوات الرقمية تعيننا، لكنها لا تستبدل المعلم والشيخ.</p><div class="notice">هذه نسخة أولية تجريبية. المحتوى التعليمي والتصحيح الصوتي والمصحف الكامل ستُضاف بعد مراجعة المصادر والحقوق والاعتماد العلمي.</div></div>
+  </div></section>
+</main>
+<section id="pages" class="shell">
+  <div class="page" id="quran"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">المصحف التفاعلي</span><h1>المصحف</h1><p class="muted">مساحة القراءة والاستماع والبحث. سيتم ربط النص القرآني بالرسم والرواية المعتمدين بعد اختيار مصدر موثوق ومراجعة حقوق الاستخدام.</p><div class="panel"><h3>ابدأ من حيث تريد</h3><input class="field" placeholder="ابحث باسم السورة أو رقم الآية" id="qSearch"><button class="primary" onclick="toast('سيتم تفعيل البحث القرآني بعد ربط قاعدة بيانات موثوقة.')">بحث</button><div class="notice">لن نعرض نصًا قرآنيًا تجريبيًا على أنه مصحف معتمد.</div></div></div>
+  <div class="page" id="tajweed"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">التعلم خطوة بخطوة</span><h1>أكاديمية التجويد</h1><p class="muted">مسار مقترح يبدأ من الأساسيات ويتدرج إلى التطبيق العملي.</p><div class="panel">
+    <div class="lesson"><div><b>01 · مدخل إلى علم التجويد</b><small>المعنى والغاية وآداب التلقي</small></div><span class="tag">تمهيدي</span></div>
+    <div class="lesson"><div><b>02 · مخارج الحروف</b><small>المخارج العامة والخاصة</small></div><span class="tag">أساسي</span></div>
+    <div class="lesson"><div><b>03 · صفات الحروف</b><small>الصفات اللازمة والمتضادة</small></div><span class="tag">أساسي</span></div>
+    <div class="lesson"><div><b>04 · النون الساكنة والتنوين</b><small>الإظهار والإدغام والإقلاب والإخفاء</small></div><span class="tag">تطبيقي</span></div>
+    <div class="lesson"><div><b>05 · الميم الساكنة</b><small>أحكام الميم مع أمثلة صوتية</small></div><span class="tag">تطبيقي</span></div>
+    <div class="lesson"><div><b>06 · المدود</b><small>أنواع المد ومقاديرها</small></div><span class="tag">متوسط</span></div>
+    <div class="notice">هذه عناوين هيكلية أولية وليست دروسًا معتمدة بعد. ستُراجع المادة العلمية والأمثلة والتسجيلات من متخصصين.</div>
+  </div></div>
+  <div class="page" id="memorize"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">متابعة شخصية</span><h1>الحفظ والمراجعة</h1><p class="muted">سجّل تقدمك اليومي وابدأ ببناء عادة مراجعة ثابتة.</p><div class="tracker"><div class="counter"><strong id="pagesCount">0</strong><small>صفحات هذا الأسبوع</small></div><div class="counter"><strong id="daysCount">0</strong><small>أيام إنجاز</small></div></div><div class="panel"><label>عدد الصفحات التي راجعتها اليوم</label><input class="field" id="pagesInput" type="number" min="0" max="100" value="1"><button class="primary" onclick="savePages()">حفظ التقدم</button><p class="muted" id="saveMsg">بيانات هذه النسخة محفوظة محليًا على جهازك.</p></div></div>
+  <div class="page" id="teacher"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">للمعلمين والمشرفين</span><h1>مساحة المعلم</h1><p class="muted">واجهة أولية لإدارة الحلقات ومتابعة الطلاب. ستُضاف الحسابات والصلاحيات وقاعدة البيانات في مرحلة التطوير التالية.</p><div class="grid"><div class="tile"><div class="ico">👥</div><h3>الطلاب</h3><p>ملفات الطلاب ومستوياتهم.</p></div><div class="tile"><div class="ico">🗓️</div><h3>الحلقات</h3><p>المواعيد والحضور والغياب.</p></div><div class="tile"><div class="ico">📝</div><h3>التقييم</h3><p>الحفظ والتجويد والطلاقة.</p></div><div class="tile"><div class="ico">📊</div><h3>التقارير</h3><p>ملخصات الأداء والتقدم.</p></div></div></div>
+  <div class="page" id="kids"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">مساحة آمنة للصغار</span><h1>عالم الأطفال</h1><p class="muted">نتعلم بحب وهدوء، دون عقاب أو مقارنة بين الأطفال.</p><div class="grid"><div class="tile"><div class="ico">🔤</div><h3>الحروف</h3><p>التعرف على الحروف وأصواتها.</p></div><div class="tile"><div class="ico">🎲</div><h3>ألعاب تعليمية</h3><p>أنشطة للحفظ والتذكر.</p></div><div class="tile"><div class="ico">⭐</div><h3>إنجازاتي</h3><p>شارات تشجع الاستمرار.</p></div><div class="tile"><div class="ico">🛡️</div><h3>الأمان</h3><p>تجربة بإشراف ولي الأمر.</p></div></div><div class="notice">مساحة الأطفال هنا نموذج واجهة فقط؛ لن تُفعّل حسابات الأطفال أو جمع بياناتهم قبل تجهيز ضوابط حماية وخصوصية مناسبة.</div></div>
+  <div class="page" id="parent"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">متابعة الأسرة</span><h1>ولي الأمر</h1><p class="muted">لوحة تساعد الأسرة على متابعة التعلم دون ضغط على الطفل.</p><div class="panel"><h3>ملخص المتابعة</h3><div class="lesson"><b>الوقت التعليمي</b><span class="tag">سيظهر بعد تفعيل الحساب</span></div><div class="lesson"><b>الحفظ والمراجعة</b><span class="tag">قيد التجهيز</span></div><div class="lesson"><b>ملاحظات المعلم</b><span class="tag">قيد التجهيز</span></div></div></div>
+  <div class="page" id="makharij"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">مختبر الحروف</span><h1>مخارج الحروف</h1><p class="muted">سنصمم خريطة تعليمية تفاعلية توضح المخارج العامة والخاصة، مع تسجيلات موثوقة وتمارين بإشراف متخصصين.</p><div class="panel"><h3>المخارج العامة</h3><div class="grid"><div class="tile"><h3>الجوف</h3><p>حروف المد</p></div><div class="tile"><h3>الحلق</h3><p>أقصاه ووسطه وأدناه</p></div><div class="tile"><h3>اللسان</h3><p>مخارج متعددة</p></div><div class="tile"><h3>الشفتان</h3><p>مخارج الشفتين</p></div><div class="tile"><h3>الخيشوم</h3><p>مخرج الغنة</p></div></div></div></div>
+  <div class="page" id="community"><button class="back" onclick="home()">← الرئيسية</button><span class="pill">رفقة على الخير</span><h1>المجتمع القرآني</h1><p class="muted">مساحة مستقبلية للختمات الجماعية والمبادرات والأهداف المشتركة، بضوابط تحافظ على الخصوصية وآداب التعامل.</p></div>
+  <div class="page" id="about"><button class="back" onclick="home()">← الرئيسية</button><h1>عن مو رفيق</h1><p class="muted">مو رفيق منظومة تعليمية قرآنية قيد البناء، تجمع المتعلم والمعلم والشيخ والأسرة في رحلة واحدة مع القرآن الكريم.</p><div class="notice">هدفنا أن تكون التقنية رفيقًا يعين على التعلم، مع بقاء التلقي والتصحيح العلمي على أيدي أهل الاختصاص.</div></div>
+</section>
+<footer><div class="shell"><b>مو رفيق</b><br>رفيق رحلتك مع القرآن الكريم<br>نسخة تجريبية أولية · المحتوى المعتمد قيد الإعداد والمراجعة</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+let deferredPrompt=null, weekDays=Number(localStorage.getItem('mr_days')||0), pages=Number(localStorage.getItem('mr_pages')||0);
+function showPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function home(){document.getElementById('home').style.display='block';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));window.scrollTo(0,0)}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}
+function updateStats(){document.getElementById('weekProgress').style.width=Math.min(100,weekDays/7*100)+'%';document.getElementById('progressLabel').textContent=weekDays+' من 7 أيام مكتملة';document.getElementById('pagesCount').textContent=pages;document.getElementById('daysCount').textContent=weekDays}
+function completeDay(){if(weekDays<7){weekDays++;localStorage.setItem('mr_days',weekDays);updateStats();toast('تم تسجيل إنجاز اليوم، بارك الله فيك 🌿')}else toast('أكملت هدف الأسبوع، أحسنت!')}
+function savePages(){let n=Math.max(0,Number(document.getElementById('pagesInput').value)||0);pages+=n;localStorage.setItem('mr_pages',pages);updateStats();document.getElementById('saveMsg').textContent='تم حفظ '+n+' صفحة في سجل هذا الجهاز.';toast('تم حفظ تقدمك')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block'});
+async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else toast('من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».')}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+updateStats();
+</script>
+</body></html>
