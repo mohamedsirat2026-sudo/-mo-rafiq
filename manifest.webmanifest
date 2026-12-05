@@ -1,7 +1,6 @@
 {
   "name": "مو رفيق — رفيق رحلتك مع القرآن",
   "short_name": "مو رفيق",
-  "description": "منظومة تعليمية قرآنية متكاملة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -9,9 +8,10 @@
   "display": "standalone",
   "background_color": "#f7f5ee",
   "theme_color": "#173f35",
+  "description": "منظومة تعليمية قرآنية للتلاوة والحفظ والتجويد والمتابعة.",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
