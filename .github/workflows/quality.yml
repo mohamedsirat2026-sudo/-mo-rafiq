@@ -33,10 +33,16 @@ jobs:
           const sw = fs.readFileSync('sw.js', 'utf8');
           const api = fs.readFileSync('api/quran.js', 'utf8');
           new Function('module', 'process', 'Buffer', 'fetch', api);
-          if (!sw.includes('morafiq-v7-cache')) throw new Error('Service worker cache was not bumped to V7');
+          if (!sw.includes('morafiq-v8-cache')) throw new Error('Service worker cache was not bumped to V8');
           if (!html.includes('id="backupImportFile"') || !html.includes('async function importData(file)')) throw new Error('Backup restore UI or handler is missing');
           if (!html.includes('version:4') || !html.includes('[3,4].includes(Number(backup.version))')) throw new Error('Backup export/import versions are inconsistent');
           if (!api.includes('if (!allowOrigin(req, res))')) throw new Error('Quran API origin guard is missing');
+          if (!html.includes("https://api.alquran.cloud/v1")) throw new Error('Public Quran API fallback is missing');
+          if (!html.includes("/quran-uthmani")) throw new Error('Uthmani Quran text endpoint is missing');
+          if (!html.includes("/edition/format/audio?language=ar")) throw new Error('Arabic audio edition discovery is missing');
+          if (!html.includes('function playAudioAyah(index)') || !html.includes('function skipAudioAyah(delta)')) throw new Error('Ayah-by-ayah audio controls are missing');
+          if (!html.includes('id="audioQueuePosition"')) throw new Error('Audio queue status is missing');
+          console.log('Internal Quran text and audio integration checks OK');
           const importStart = html.indexOf('async function importData(file)');
           const importEnd = html.indexOf('\n\ninitReader();', importStart);
           if (importStart < 0 || importEnd < 0) throw new Error('Unable to isolate backup restore handler');
