@@ -248,7 +248,8 @@ async function loadInternalAudio(){const chapter=Number($('#readerSurah')?.value
 
 function initReader(){const el=$('#readerSurah');if(el&&!el.options.length)SURAH_NAMES.forEach((name,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=String(i+1).padStart(3,'0')+' — '+name;el.appendChild(o)});if(API_BASE){apiStatus('خادم المصحف متصل بالإعداد. سيتم تحميل السور والقراء من Quran Foundation عند الطلب.','ready');loadApiReciters()}else apiStatus('المصحف الخارجي متاح. العرض الداخلي الكامل يحتاج إعداد الخادم الآمن.');}
 function openQuranReader(){const id=Math.min(114,Math.max(1,Number($('#readerSurah')?.value)||1));const ayah=Math.max(1,Number($('#readerAyah')?.value)||1);window.open('https://quran.com/'+id+'/'+ayah,'_blank','noopener');}
-function goMedia(){go('media')}\nfunction openSelectedReciter(){const reciter=Number($('#readerReciter')?.value)||7;window.open('https://quran.com/reciters/'+reciter,'_blank','noopener');}
+function goMedia(){go('media')}
+function openSelectedReciter(){const reciter=Number($('#readerReciter')?.value)||7;window.open('https://quran.com/reciters/'+reciter,'_blank','noopener');}
 function loadVideoThree(){loadVideo('videoFrame3','S-vH7vNnhiE')}
 function loadVideoFour(){loadVideo('videoFrame4','mf9P3PYWfnc')}
 function loadVideoFive(){loadVideo('videoFrame5','K6fDNSLw0b4')}
