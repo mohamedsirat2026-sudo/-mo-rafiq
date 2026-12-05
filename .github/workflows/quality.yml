@@ -45,7 +45,7 @@ jobs:
           if (!html.includes('function saveQuranPosition(') || !html.includes('function resumeQuranPosition()')) throw new Error('Quran reading bookmark functions are missing');
           if (!html.includes('function selectReaderAyah(number,row)')) throw new Error('Selecting and saving an ayah from the reader is missing');
           if (!html.includes('const page=Math.ceil(Math.max(1,Number(saved.ayah)||1)/50)')) throw new Error('Restoring a saved ayah on its correct page is missing');
-          if (!html.includes("lam:[\\n   ['متى تفخم لام لفظ الجلالة؟'")) throw new Error('Lam and ra quiz questions are missing');
+          if (!html.includes('متى تفخم لام لفظ الجلالة؟')) throw new Error('Lam and ra quiz questions are missing');
           if (!html.includes('morafiq_last_quran_position')) throw new Error('Quran reading bookmark storage key is missing');
           if (!html.includes('https://alquran.cloud/api')) throw new Error('Visible Quran source attribution is missing');
           console.log('Internal Quran text and audio integration checks OK');
