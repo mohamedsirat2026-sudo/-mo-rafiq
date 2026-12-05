@@ -212,12 +212,46 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
 
 function openCourse(key){
  const courses={
- noon:{title:'أحكام النون الساكنة والتنوين',intro:'للنون الساكنة والتنوين أربعة أحكام مشهورة: الإظهار الحلقي، والإدغام، والإقلاب، والإخفاء الحقيقي.',items:[['الإظهار الحلقي','يكون عند حروف ء هـ ع ح غ خ.'],['الإدغام','ينقسم إلى إدغام بغنة وإدغام بغير غنة، وله حروفه المعروفة.'],['الإقلاب','قلب النون الساكنة أو التنوين ميمًا مخفاة عند الباء مع الغنة.'],['الإخفاء الحقيقي','مرتبة بين الإظهار والإدغام مع بقاء الغنة.']]},
- meem:{title:'أحكام الميم الساكنة',intro:'للميم الساكنة ثلاثة أحكام في رواية حفص من طريق الشاطبية: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.',items:[['الإخفاء الشفوي','عند الباء مع الغنة.'],['الإدغام الشفوي','عند الميم، وتدغم الميم الساكنة في المتحركة.'],['الإظهار الشفوي','عند باقي الحروف مع الانتباه إلى وضوح الميم.']]},
- madd:{title:'مقدمة في المدود',intro:'المد هو إطالة الصوت بحرف من حروف المد أو اللين عند وجود السبب. تفاصيل المقادير تتبع الرواية والطريق والتلقي.',items:[['المد الطبيعي','الأصل الذي لا تقوم ذات حرف المد إلا به.'],['المد الفرعي','يتوقف على سبب كالهمز أو السكون.'],['التلقي','تُضبط المقادير بالسماع والمشافهة على شيخ متقن.']]},
- lam:{title:'اللامات والراء',intro:'أحكام اللام والراء تتنوع بين الإظهار والإدغام أو التفخيم والترقيق بحسب الموضع والضوابط.',items:[['لام لفظ الجلالة','تفخم بعد فتح أو ضم، وترقق بعد كسر.'],['الراء','لها أحوال تفخيم وترقيق تحتاج دراسة مواضعها.'],['التطبيق','لا يكفي الوصف النظري لإتقان الأداء.']]}
+ noon:{
+  title:'أحكام النون الساكنة والتنوين',
+  intro:'للنون الساكنة والتنوين أربعة أحكام مشهورة: الإظهار الحلقي، والإدغام، والإقلاب، والإخفاء الحقيقي.',
+  items:[['الإظهار الحلقي','عند حروف ء هـ ع ح غ خ.'],['الإدغام','إدغام بغنة أو بغير غنة بحسب الحرف التالي.'],['الإقلاب','قلب النون الساكنة أو التنوين ميمًا مخفاة عند الباء مع الغنة.'],['الإخفاء الحقيقي','عند بقية حروف الإخفاء مع بقاء الغنة.']],
+  examples:[['الإظهار: «مَنْ آمَنَ»','البقرة · ٦٢','https://quran.com/2/62'],['الإدغام بغنة: «فَمَنْ يَعْمَلْ»','الزلزلة · ٧','https://quran.com/99/7'],['الإدغام بغير غنة: «مِنْ رَبِّهِمْ»','البقرة · ٥','https://quran.com/2/5'],['الإقلاب: «مِنْ بَعْدِ»','البقرة · ٢٧','https://quran.com/2/27'],['الإخفاء: «مِنْ شَرِّ»','الفلق · ٢','https://quran.com/113/2']],
+  video:['videoFrame1','zCY3n64fxN4']
+ },
+ meem:{
+  title:'أحكام الميم الساكنة',
+  intro:'للميم الساكنة ثلاثة أحكام في رواية حفص: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.',
+  items:[['الإخفاء الشفوي','عند الباء مع الغنة.'],['الإدغام الشفوي','عند الميم، وتدغم الميم الساكنة في الميم المتحركة.'],['الإظهار الشفوي','عند باقي الحروف مع الانتباه إلى وضوح الميم.']],
+  examples:[['الإخفاء الشفوي: «تَرْمِيهِمْ بِحِجَارَةٍ»','الفيل · ٤','https://quran.com/105/4'],['الإدغام الشفوي: «لَكُمْ مَا»','البقرة · ٢٩','https://quran.com/2/29'],['الإظهار الشفوي: «عَلَيْهِمْ غَيْرِ»','الفاتحة · ٧','https://quran.com/1/7']],
+  video:['videoFrame3','3ZfNyCA61KI']
+ },
+ madd:{
+  title:'مقدمة في المدود',
+  intro:'المد هو إطالة الصوت بحرف من حروف المد أو اللين. مقدار الأداء التفصيلي يتلقى مشافهةً، وتراعى الرواية والطريق.',
+  items:[['المد الطبيعي','الأصل الذي لا تقوم ذات حرف المد إلا به، ولا يتوقف على همز أو سكون.'],['المد المتصل','أن يأتي الهمز بعد حرف المد في الكلمة نفسها.'],['المد المنفصل','أن يأتي حرف المد في آخر كلمة والهمز في أول الكلمة التالية.']],
+  examples:[['مثال للمد الطبيعي: «قَالُوا»','البقرة · ١١','https://quran.com/2/11'],['مثال للمد المتصل: «السَّمَاءِ»','البقرة · ٢٩','https://quran.com/2/29'],['مثال للمد المنفصل: «يَا أَيُّهَا»','البقرة · ٢١','https://quran.com/2/21']],
+  video:['videoFrame4','LCXX1K6ZXNw']
+ },
+ lam:{
+  title:'اللامات والراء',
+  intro:'تتنوع أحكام اللام والراء بين الإظهار والإدغام أو التفخيم والترقيق بحسب الموضع والضوابط.',
+  items:[['لام لفظ الجلالة','تفخم بعد فتح أو ضم، وترقق بعد كسر.'],['الراء','لها أحوال تفخيم وترقيق بحسب الحركة والسياق.'],['التطبيق','يلزم جمع القواعد مع السماع والمشافهة وعدم الاكتفاء بالتعريف النظري.']],
+  examples:[['افتح المصحف للقراءة والتطبيق','المصحف والتلاوة','https://quran.com/1']]
+ }
  };
- const c=courses[key];if(!c)return;$('#lessonTitle').textContent=c.title;const box=document.createElement('div');const p=document.createElement('p');p.textContent=c.intro;p.style.lineHeight='2';box.appendChild(p);c.items.forEach((it,i)=>{const d=document.createElement('div');d.className='item';const left=document.createElement('div');const h=document.createElement('strong');h.textContent=it[0];const sm=document.createElement('small');sm.textContent=it[1];left.append(h,sm);d.append(left);box.appendChild(d)});const videoMap={noon:['videoFrame1','zCY3n64fxN4'],meem:['videoFrame3','3ZfNyCA61KI'],madd:['videoFrame4','LCXX1K6ZXNw']};const source=videoMap[key];if(source){const watch=document.createElement('button');watch.className='btn gold';watch.textContent='شاهد الشرح بالصوت والصورة';watch.onclick=()=>{closeLesson();go('media');loadVideo(source[0],source[1]);};box.appendChild(watch)}else{const unavailable=document.createElement('p');unavailable.className='muted';unavailable.textContent='لا يوجد فيديو محدد موثق لهذا الباب في المكتبة حتى الآن.';box.appendChild(unavailable)};const note=document.createElement('p');note.className='notice';note.textContent='بطاقة تأسيسية للمراجعة النظرية، وتحتاج التفاصيل والأمثلة التطبيقية إلى مراجعة متخصص والتلقي بالمشافهة.';box.appendChild(note);$('#lessonText').innerHTML='';$('#lessonText').appendChild(box);$('#lessonModal').classList.add('show');recordLearning('درس: '+c.title);
+ const c=courses[key];if(!c)return;
+ $('#lessonTitle').textContent=c.title;
+ const box=document.createElement('div');
+ const p=document.createElement('p');p.textContent=c.intro;p.style.lineHeight='2';box.appendChild(p);
+ const h=document.createElement('h3');h.textContent='شرح الحكم';box.appendChild(h);
+ c.items.forEach(it=>{const d=document.createElement('div');d.className='item';const left=document.createElement('div');const title=document.createElement('strong');title.textContent=it[0];const desc=document.createElement('small');desc.textContent=it[1];left.append(title,desc);d.append(left);box.appendChild(d)});
+ const exTitle=document.createElement('h3');exTitle.textContent='أمثلة من القرآن الكريم';exTitle.style.marginTop='18px';box.appendChild(exTitle);
+ (c.examples||[]).forEach(ex=>{const row=document.createElement('div');row.className='item';const left=document.createElement('div');const title=document.createElement('strong');title.textContent=ex[0];const ref=document.createElement('small');ref.textContent=ex[1]+' · افتح الموضع في المصحف';left.append(title,ref);const link=document.createElement('a');link.className='btn light small';link.href=ex[2];link.target='_blank';link.rel='noopener';link.textContent='عرض الآية';row.append(left,link);box.appendChild(row)});
+ if(c.video){const watch=document.createElement('button');watch.className='btn gold';watch.textContent='شاهد الشرح بالصوت والصورة';watch.onclick=()=>{closeLesson();go('media');loadVideo(c.video[0],c.video[1]);};box.appendChild(watch)}
+ const test=document.createElement('button');test.className='btn';test.style.marginRight='8px';test.textContent='اختبر فهمك في هذا الباب';test.onclick=()=>{closeLesson();quiz(key)};box.appendChild(test);
+ const note=document.createElement('p');note.className='notice';note.textContent='الأمثلة تشير إلى مواضع الآيات على Quran.com ولا تستبدل المصحف المعتمد. البطاقة للتأسيس، والتطبيق العملي يكون بالمشافهة على معلم متقن.';box.appendChild(note);
+ $('#lessonText').innerHTML='';$('#lessonText').appendChild(box);$('#lessonModal').classList.add('show');recordLearning('درس: '+c.title);
 }
 function showMakhraj(i){const a=[['الجوف','حروف المد الثلاثة: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها.'],['الحلق','حروفه ستة: الهمزة والهاء من أقصاه، والعين والحاء من وسطه، والغين والخاء من أدناه.'],['اللسان','تتعدد مواضعه من أقصى اللسان إلى طرفه، ويخرج منه عدد كبير من الحروف.'],['الشفتان','تشارك الشفتان في الفاء والباء والميم والواو غير المدية.'],['الخيشوم','مخرج الغنة، وهي صفة لازمة للنون والميم وتظهر في أحوال مخصوصة.']];const d=$('#makhrajDetail');d.innerHTML='<div class="ico">◎</div><h3>'+a[i][0]+'</h3><p>'+a[i][1]+'</p>';d.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function recordLearning(label){const d=data();d.learning=d.learning||[];d.learning.push({label,date:new Date().toLocaleDateString('ar-EG'),key:dateKey()});put(d);}
