@@ -15,6 +15,7 @@ jobs:
       - name: Validate inline JavaScript syntax and page hooks
         run: |
           node <<'NODE'
+          (async () => {
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
           const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(x => x[1]).filter(Boolean);
@@ -59,4 +60,5 @@ jobs:
           if (restored !== previous) throw new Error('Invalid backup changed stored data');
           if (!messages.some(message => message.includes('نسخة احتياطية صالحة'))) throw new Error('Invalid backup error was not reported');
           console.log('Backup restore tests OK');
+          })().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
