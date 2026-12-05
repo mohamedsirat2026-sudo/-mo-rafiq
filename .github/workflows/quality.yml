@@ -28,4 +28,35 @@ jobs:
           const missing = [...new Set(calls.filter(x => !declared.has(x)))];
           if (missing.length) throw new Error('Missing onclick handlers: ' + missing.join(', '));
           console.log('IDs and inline handlers OK');
+          const vm = require('node:vm');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const api = fs.readFileSync('api/quran.js', 'utf8');
+          new Function('module', 'process', 'Buffer', 'fetch', api);
+          if (!sw.includes('morafiq-v7-cache')) throw new Error('Service worker cache was not bumped to V7');
+          if (!html.includes('id="backupImportFile"') || !html.includes('async function importData(file)')) throw new Error('Backup restore UI or handler is missing');
+          if (!html.includes('version:4') || !html.includes('[3,4].includes(Number(backup.version))')) throw new Error('Backup export/import versions are inconsistent');
+          if (!api.includes('if (!allowOrigin(req, res))')) throw new Error('Quran API origin guard is missing');
+          const importStart = html.indexOf('async function importData(file)');
+          const importEnd = html.indexOf('\n\ninitReader();', importStart);
+          if (importStart < 0 || importEnd < 0) throw new Error('Unable to isolate backup restore handler');
+          const context = {
+            confirm: () => true,
+            toast: message => messages.push(message),
+            put: value => { restored = JSON.parse(JSON.stringify(value)); return true; },
+            renderStats() {}, renderProgress() {}, renderDhikr() {}, todayTasks() {},
+            renderReviews() {}, renderStudents() {}, renderGroups() {}, renderWeek() {},
+            renderParent() {}, updateMemorize() {},
+            $: () => ({ textContent: '' }), arabic: value => String(value)
+          };
+          let restored = null;
+          const messages = [];
+          vm.runInNewContext(html.slice(importStart, importEnd), context);
+          await context.importData({ size: 80, text: async () => JSON.stringify({ product: 'MO RAFIQ', version: 3, data: { name: 'أحمد', goal: 2, sessions: [{ type: '<img src=x onerror=1>', date: 'يوم الاختبار' }] } }) });
+          if (!restored || restored.name !== 'أحمد' || restored.goal !== 2) throw new Error('Valid backup was not restored');
+          if (restored.sessions[0].type.includes('<') || restored.sessions[0].type.includes('>')) throw new Error('Imported HTML was not sanitized');
+          const previous = restored;
+          await context.importData({ size: 20, text: async () => JSON.stringify({ product: 'MO RAFIQ', version: 99, data: {} }) });
+          if (restored !== previous) throw new Error('Invalid backup changed stored data');
+          if (!messages.some(message => message.includes('نسخة احتياطية صالحة'))) throw new Error('Invalid backup error was not reported');
+          console.log('Backup restore tests OK');
           NODE
