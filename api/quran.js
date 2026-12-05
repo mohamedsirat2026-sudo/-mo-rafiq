@@ -30,7 +30,7 @@ async function getAccessToken() {
   const clientSecret = process.env.QF_CLIENT_SECRET;
   if (!clientId || !clientSecret) throw new Error("QURAN_API_NOT_CONFIGURED");
   const authUrl = process.env.QF_AUTH_URL || "https://oauth2.quran.foundation/oauth2/token";
-  const scope = process.env.QF_SCOPE || "content.quran.read content.audio.read content.metadata.read";
+  const scope = process.env.QF_SCOPE || "content";
   const basic = Buffer.from(clientId + ":" + clientSecret).toString("base64");
   const response = await fetch(authUrl, {
     method: "POST",
@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
     path = "/verses/by_chapter/" + chapter + "?language=" + encodeURIComponent(lang) +
       "&page=" + page + "&per_page=" + (perPage || 50) + "&words=" + words + "&fields=text_uthmani,verse_key,verse_number";
   } else if (resource === "reciters") {
-    path = "/resources/chapter_reciters?language=" + encodeURIComponent(lang);
+    path = "/resources/chapter_reciters";
   } else if (resource === "chapter-audio") {
     const reciter = validNumber(req.query.reciter, 1, 100000);
     const chapter = validNumber(req.query.chapter, 1, 114);
