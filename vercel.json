@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "functions": {
+    "api/quran.js": {
+      "maxDuration": 15
+    }
+  }
+}
