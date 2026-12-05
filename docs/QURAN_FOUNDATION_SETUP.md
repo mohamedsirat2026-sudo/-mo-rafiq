@@ -1,10 +1,19 @@
 # ربط المصحف والتلاوات — Quran Foundation
 
-هذا المستند يشرح تشغيل واجهة API آمنة للمصحف والتلاوات. لا تضع أي مفتاح سري في ملفات الواجهة أو داخل GitHub.
+المصحف الداخلي يعمل افتراضيًا عبر AlQuran Cloud دون مفتاح API. هذا المستند يشرح خيار Quran Foundation البديل لمن يريد ربط خادم مخصص. لا تضع أي مفتاح سري في ملفات الواجهة أو داخل GitHub.
 
-## لماذا نحتاج خادمًا؟
+## المصدر الافتراضي: AlQuran Cloud
 
-الموقع الحالي منشور كواجهة ثابتة على GitHub Pages. واجهات Quran Foundation الحديثة تتطلب OAuth2 Client Credentials؛ ويجب أن يبقى `client_secret` على الخادم. لذلك لا يمكن استدعاء Content APIs من JavaScript الموجود في المتصفح مع سر مكشوف.
+- النص العثماني: `GET https://api.alquran.cloud/v1/surah/{number}/quran-uthmani`
+- قائمة طبعات الصوت: `GET https://api.alquran.cloud/v1/edition/format/audio?language=ar`
+- تلاوة سورة بقارئ: `GET https://api.alquran.cloud/v1/surah/{number}/{edition}`
+- لا يحتاج هذا المسار إلى مفتاح API. يعرض التطبيق النص كما يرده المصدر، ويشغّل الصوت آيةً آيةً دون إعادة استضافة الملفات.
+- المصدر: [AlQuran Cloud API](https://alquran.cloud/api) و[شروط الاستخدام](https://alquran.cloud/terms-and-conditions).
+- شروط المصدر تسمح بعرض النص مع إبقائه كما هو ونسبة المصدر. التسجيلات لها حقوق خاصة بالقراء؛ راجع الشروط قبل أي استخدام تجاري.
+
+## لماذا قد نحتاج خادمًا اختياريًا؟
+
+الموقع الحالي منشور كواجهة ثابتة على GitHub Pages. إذا اخترت Quran Foundation بدل المصدر الافتراضي، فواجهاته الحديثة تتطلب OAuth2 Client Credentials؛ ويجب أن يبقى `client_secret` على الخادم. لذلك لا يمكن استدعاء Content APIs من JavaScript الموجود في المتصفح مع سر مكشوف.
 
 ## ما أُضيف إلى المستودع
 
@@ -23,7 +32,7 @@
 2. أنشئ بيانات Client ID وClient Secret لتطبيق Backend/Server مع Client Credentials grant، واستخدم نطاق `content` كما تحدده وثائق Content API.
 3. لا ترسل Client Secret في محادثة أو بريد أو ملف داخل المستودع.
 
-## نشر الـ API
+## نشر خادم Quran Foundation الاختياري
 
 1. اربط المستودع نفسه مع Vercel أو استورد المشروع إليه؛ سيقرأ Vercel ملف `vercel.json` والملفات داخل `api/`.
 2. أضف Environment Variables التالية في إعدادات مشروع Vercel:
