@@ -16,12 +16,16 @@ function validNumber(value, min, max) {
 function allowOrigin(req, res) {
   const origin = req.headers.origin || "";
   const allowed = process.env.APP_ORIGIN || "";
-  if (allowed && origin === allowed) {
+  // Browser-origin requests are accepted only from the configured app origin.
+  // Requests without an Origin header remain available for server-side diagnostics.
+  if (origin && (!allowed || origin !== allowed)) return false;
+  if (origin) {
     res.setHeader("Access-Control-Allow-Origin", allowed);
     res.setHeader("Vary", "Origin");
   }
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  return true;
 }
 
 async function getAccessToken() {
@@ -52,7 +56,7 @@ async function getAccessToken() {
 }
 
 module.exports = async function handler(req, res) {
-  allowOrigin(req, res);
+  if (!allowOrigin(req, res)) return send(res, 403, { error: "ORIGIN_NOT_ALLOWED" });
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET") return send(res, 405, { error: "METHOD_NOT_ALLOWED" });
 
