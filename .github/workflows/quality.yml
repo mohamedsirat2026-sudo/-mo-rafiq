@@ -42,6 +42,9 @@ jobs:
           if (!html.includes("/edition/format/audio?language=ar")) throw new Error('Arabic audio edition discovery is missing');
           if (!html.includes('function playAudioAyah(index)') || !html.includes('function skipAudioAyah(delta)')) throw new Error('Ayah-by-ayah audio controls are missing');
           if (!html.includes('id="audioQueuePosition"')) throw new Error('Audio queue status is missing');
+          if (!html.includes('function saveQuranPosition()') || !html.includes('function resumeQuranPosition()')) throw new Error('Quran reading bookmark functions are missing');
+          if (!html.includes('morafiq_last_quran_position')) throw new Error('Quran reading bookmark storage key is missing');
+          if (!html.includes('https://alquran.cloud/api')) throw new Error('Visible Quran source attribution is missing');
           console.log('Internal Quran text and audio integration checks OK');
           const importStart = html.indexOf('async function importData(file)');
           const importEnd = html.indexOf('\n\ninitReader();', importStart);
