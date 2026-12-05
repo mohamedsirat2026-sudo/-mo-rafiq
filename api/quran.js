@@ -68,8 +68,8 @@ module.exports = async function handler(req, res) {
     if (!chapter || !page) return send(res, 400, { error: "INVALID_CHAPTER_OR_PAGE" });
     const perPage = validNumber(req.query.per_page || 50, 1, 50);
     const words = req.query.words === "true" ? "true" : "false";
-    path = "/chapters/" + chapter + "/verses?language=" + encodeURIComponent(lang) +
-      "&page=" + page + "&per_page=" + (perPage || 50) + "&words=" + words;
+    path = "/verses/by_chapter/" + chapter + "?language=" + encodeURIComponent(lang) +
+      "&page=" + page + "&per_page=" + (perPage || 50) + "&words=" + words + "&fields=text_uthmani,verse_key,verse_number";
   } else if (resource === "reciters") {
     path = "/resources/chapter_reciters?language=" + encodeURIComponent(lang);
   } else if (resource === "chapter-audio") {
