@@ -1,0 +1,31 @@
+name: MO RAFIQ quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate inline JavaScript syntax and page hooks
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(x => x[1]).filter(Boolean);
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          scripts.forEach((src, i) => { new Function(src); console.log('Inline script', i + 1, 'syntax OK'); });
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(x => x[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate IDs: ' + [...new Set(duplicates)].join(', '));
+          const declared = new Set([...html.matchAll(/function\\s+([A-Za-z_$][\\w$]*)\\s*\\(/g)].map(x => x[1]));
+          const calls = [...html.matchAll(/onclick=["']\\s*([A-Za-z_$][\\w$]*)\\s*\\(/g)].map(x => x[1]);
+          const missing = [...new Set(calls.filter(x => !declared.has(x)))];
+          if (missing.length) throw new Error('Missing onclick handlers: ' + missing.join(', '));
+          console.log('IDs and inline handlers OK');
+          NODE
