@@ -186,21 +186,42 @@ function closeProfile(){$('#profileModal').classList.remove('show')}
 function saveProfile(){let d=data();d.name=$('#profileName').value.trim();d.role=$('#profileRole').value;put(d);closeProfile();toast('تم حفظ الملف التجريبي محليًا.')}
 function lesson(n){$('#lessonTitle').textContent=n;$('#lessonText').textContent='مسار '+n+' سيُبنى على وحدات قصيرة: تعريف الحكم، موضعه، طريقة الأداء، أمثلة صوتية موثقة، ثم تدريب وتقييم المعلم.';$('#lessonModal').classList.add('show')}
 function closeLesson(){$('#lessonModal').classList.remove('show')}
-function quiz(){
- const qs=[
- ['ما الهدف الأساسي من علم التجويد؟',['تحسين أداء التلاوة وفق القواعد المتلقاة','زيادة سرعة القراءة','حفظ المعاني فقط'],0,'التجويد يُعنى بإعطاء الحروف حقها ومستحقها، ويُتلقى بالمشافهة.'],
- ['أيٌّ مما يلي من أحكام النون الساكنة والتنوين؟',['الإخفاء','السكت','الإمالة'],0,'الإظهار والإدغام والإقلاب والإخفاء هي الأحكام الأربعة المشهورة.'],
- ['ما الوسيلة الأوثق لضبط النطق؟',['التلقي على معلم متقن','التخمين','الاستماع مرة واحدة'],0,'التلقي والمشافهة أساس تعلم الأداء.']
- ];
- let i=0,score=0;
+function quiz(topic){
+ const bank={
+  noon:[
+   ['ما الحكم عند مجيء الهمزة بعد النون الساكنة؟',['الإظهار الحلقي','الإقلاب','الإخفاء'],0,'الهمزة من حروف الإظهار الحلقي.'],
+   ['في المثال «مِنْ بَعْدِ»، ما الحكم؟',['إدغام','إقلاب','إظهار'],1,'الباء من حروف الإقلاب، فتقلب النون الساكنة ميمًا مخفاة مع الغنة.'],
+   ['في المثال «مِنْ شَرِّ»، ما الحكم؟',['إخفاء حقيقي','إظهار','إدغام بغير غنة'],0,'الشين من حروف الإخفاء الحقيقي.'],
+   ['في «فَمَنْ يَعْمَلْ»، ما الحكم؟',['إقلاب','إدغام بغنة','إظهار'],1,'الياء من حروف الإدغام بغنة.']
+  ],
+  meem:[
+   ['ما عدد أحكام الميم الساكنة؟',['ثلاثة','أربعة','خمسة'],0,'أحكامها: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.'],
+   ['في «تَرْمِيهِمْ بِحِجَارَةٍ»، ما الحكم؟',['إظهار شفوي','إخفاء شفوي','إدغام شفوي'],1,'تقع الميم الساكنة قبل الباء، فيكون الحكم إخفاءً شفويًا.'],
+   ['في «لَكُمْ مَا»، ما الحكم؟',['إدغام شفوي','إظهار شفوي','إقلاب'],0,'تقع الميم الساكنة قبل الميم، فتدغم فيها.'],
+   ['في «عَلَيْهِمْ غَيْرِ»، ما الحكم؟',['إخفاء شفوي','إظهار شفوي','إدغام شفوي'],1,'تقع الميم الساكنة قبل الغين، وهو من حروف الإظهار الشفوي.']
+  ],
+  madd:[
+   ['ما المد الطبيعي؟',['مد لا يتوقف على همز أو سكون','مد سببه الهمز فقط','مد سببه السكون فقط'],0,'المد الطبيعي هو الأصل، ومقداره حركتان في الأداء المعروف، ويُتلقى مشافهة.'],
+   ['ما علامة المد المتصل؟',['الهمز بعد حرف المد في الكلمة نفسها','الهمز في الكلمة التالية','سكون عارض فقط'],0,'سمي متصلًا لاجتماع حرف المد والهمز في كلمة واحدة.'],
+   ['متى يكون المد المنفصل؟',['عندما يأتي الهمز في أول الكلمة التالية','عندما يأتي الهمز في الكلمة نفسها','عندما لا يوجد سبب'],0,'يكون حرف المد في آخر كلمة والهمز في أول الكلمة التالية.'],
+   ['كيف تضبط مقادير المد في التلاوة؟',['بالتلقي والمشافهة وفق الرواية والطريق','بالتخمين','بزيادة المد حسب الرغبة'],0,'المقادير تضبط بالسماع على معلم متقن، وتراعى الرواية والطريق.']
+  ],
+  general:[
+   ['ما الهدف الأساسي من علم التجويد؟',['تحسين أداء التلاوة وفق القواعد المتلقاة','زيادة سرعة القراءة','حفظ المعاني فقط'],0,'التجويد يُعنى بإعطاء الحروف حقها ومستحقها، ويُتلقى بالمشافهة.'],
+   ['أيٌّ مما يلي من أحكام النون الساكنة والتنوين؟',['الإخفاء','السكت','الإمالة'],0,'الإظهار والإدغام والإقلاب والإخفاء هي الأحكام الأربعة المشهورة.'],
+   ['ما الوسيلة الأوثق لضبط النطق؟',['التلقي على معلم متقن','التخمين','الاستماع مرة واحدة'],0,'التلقي والمشافهة أساس تعلم الأداء.']
+  ]
+ };
+ const qs=bank[topic]||bank.general;let i=0,score=0;
  function render(){
   const q=qs[i],box=document.createElement('div');box.className='lesson-content';
   const h=document.createElement('h3');h.textContent=q[0];box.appendChild(h);
   q[1].forEach((answer,j)=>{const b=document.createElement('button');b.className='btn light';b.style.cssText='display:block;width:100%;text-align:right;margin:8px 0';b.textContent=answer;
    b.onclick=()=>{if(box.dataset.answered)return;box.dataset.answered='1';if(j===q[2])score++;const p=document.createElement('p');p.className='notice';p.textContent=(j===q[2]?'إجابة صحيحة. ':'ليست الإجابة الصحيحة. ')+q[3];box.appendChild(p);
-    const next=document.createElement('button');next.className='btn';next.textContent=i===qs.length-1?'عرض النتيجة':'السؤال التالي';next.onclick=()=>{i++;if(i<qs.length)render();else{box.innerHTML='';const result=document.createElement('p');result.textContent='نتيجتك: '+arabic(score)+' من '+arabic(qs.length)+'. هذا اختبار تعريفي وليس تقييمًا للإتقان.';box.appendChild(result)}};box.appendChild(next)};
+    const next=document.createElement('button');next.className='btn';next.textContent=i===qs.length-1?'عرض النتيجة':'السؤال التالي';next.onclick=()=>{i++;if(i<qs.length)render();else{box.innerHTML='';const result=document.createElement('div');result.className='lesson-content';const title=document.createElement('h3');title.textContent='أحسنت على المحاولة';const scoreText=document.createElement('p');scoreText.textContent='نتيجتك: '+arabic(score)+' من '+arabic(qs.length)+'. هذا اختبار معرفي وليس تقييمًا لصحة التلاوة.';result.append(title,scoreText);const again=document.createElement('button');again.className='btn light';again.textContent='إعادة الاختبار';again.onclick=()=>quiz(topic);result.append(again);box.appendChild(result);recordLearning('اختبار تجويد: '+(topic||'عام')+' · '+score+'/'+qs.length)}};box.appendChild(next)};
    box.appendChild(b)});
-  $('#lessonTitle').textContent='اختبر معلوماتك · '+arabic(i+1)+'/'+arabic(qs.length);$('#lessonText').innerHTML='';$('#lessonText').appendChild(box);$('#lessonModal').classList.add('show');
+  $('#lessonTitle').textContent='اختبار '+({noon:'النون الساكنة والتنوين',meem:'الميم الساكنة',madd:'المدود'}[topic]||'معلومات التجويد')+' · '+arabic(i+1)+'/'+arabic(qs.length);
+  $('#lessonText').innerHTML='';$('#lessonText').appendChild(box);$('#lessonModal').classList.add('show');
  }
  render();
 }
